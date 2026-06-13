@@ -8,15 +8,16 @@
     "sh": "http://www.w3.org/ns/shacl#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+	"aiao": "http://w3id.org/aiao#",
 	"data": "http://jellyfiiish.xyz/ns/"
   },
   "@graph": [
 	{
       "@id": "data:Datum",
       "@type": "rdfs:Class",
-      "skos:definition": "A single piece (or 'atom') of information. In relational database terms it is a single cell in a table, i.e., the intersection of a row (entity) and a column (attribute); in graph database terms it is two nodes connected by an arc; in document terms it is typically the response to a single document field; in RDF terms it is a single semantic triple (i.e., a subject, a predicate and an object).",
+      "skos:definition": "A single piece (or 'atom') of information. In relational database terms it is a single cell in a table, i.e., the intersection of a row (entity) and a column (attribute); in graph database terms it is two nodes connected by an arc; in document terms it is typically the response to a single document field; in RDF terms it is a single semantic triple (i.e., a subject, a predicate and an object); in 'dictionary' and 'map' terms it is a single key-value pair.",
       "rdfs:label": "Datum",
-	  "rdfs:comment": "'Data' is the plural of 'datum', i.e., it is multiple atoms of information. It is an uncountable noun (like money) and therefore takes the singular form of a verb (i.e., 'data is...', not 'data are...').",
+	  "rdfs:comment": "'Data' is the plural of 'datum', i.e., it is multiple atoms of information. (Note: It is an uncountable noun - like money - and therefore takes the singular form of a verb, i.e., 'data is...', not 'data are...'",
       "rdfs:subClassOf": {
         "@id": "dcterms:Resource"
       }
@@ -44,6 +45,21 @@
         "@id": "dcterms:Resource"
       }
     },
+	
+	{
+      "@id": "data:DocumentTemplate",
+      "@type": "rdfs:Class",
+      "skos:definition": "A template according to which other documents should be created.",
+	  "rdfs:comment": [
+		"A document template typically prescribes the structure, content, layout or formatting of other documents."
+	  ],
+      "rdfs:label": "Document",
+      "rdfs:subClassOf": {
+        "@id": "dcterms:Resource",
+		"@id": "aiao:Control"
+      }
+    },
+	
 	{
       "@id": "data:resourceContent",
       "@type": "rdf:Property",
@@ -87,17 +103,31 @@
       "@id": "data:DataAction",
       "@type": "rdfs:Class",
       "skos:definition": "Any action (e.g., observation, collection, retrieval, cleaning, anonymisation, transformation, or aggregation) performed on data or a datum that created or altered it in terms of content, shape, structure, identifiability or any other conceivable way.",
-	  "rdfs:comment": "A dataset typically goes through a process of creation (through the observation of some phenomemnon), quality control, correction, anonymisation, etc., resulting in different versions of the dataset.",
+	  "rdfs:comment": "Data typically goes through a process of creation (through the observation of some phenomemnon), quality control, correction, anonymisation, etc., resulting in different versions thereof.",
       "rdfs:label": "DataAction",
       "rdfs:subClassOf": {
         "@id": "owl:Thing"
       }
     },
+	
 	{
-      "@id": "data:input",
+		"@id": "data:Instrument",
+		"@type": "rdfs:Class", 
+		"skos:definition": "A thing used to perform a data action, but which is neither an input to the action, nor an output of the action.",
+		"rdfs:comment": "An Instrument may comprise other Instruments.",
+		"rdfs:label": "Instrument",
+		"rdfs:subClassOf": {
+			"@id": "aiao:Instrument"
+		}
+	},
+	
+	
+	
+	{
+      "@id": "data:hasInput",
       "@type": "rdf:Property",
-      "skos:definition": "The input to a data action, i.e., the resource (datum, dataset, document, etc.) being acted upon.",
-      "rdfs:label": "input",
+      "skos:definition": "Identifies the input to a data action, i.e., the resource (datum, dataset, document, etc.) being acted upon.",
+      "rdfs:label": "hasInput",
       "schema:domainIncludes": { 
 		"@id": "data:DataAction" 
 	  },
@@ -107,23 +137,23 @@
 	  "rdfs:comment": "It is the resource in its state prior to the action in question."
     },
 	{
-      "@id": "data:output",
+      "@id": "data:hasOutput",
       "@type": "rdf:Property",
-      "skos:definition": "The output of a data action, i.e., the resulting resource (datum, dataset, document, etc.).",
-      "rdfs:label": "output",
+      "skos:definition": "Identifies the output of a data action, i.e., the resulting resource (datum, dataset, document, etc.).",
+      "rdfs:label": "hasOutput",
       "schema:domainIncludes": { 
 		"@id": "data:DataAction" 
 	  },
       "schema:rangeIncludes": {
         "@id": "dcterms:Resource"
       },
-	  "rdfs:comment": "It is the resource in its state directly after the action in question."
+	  "rdfs:comment": "It is the resource (datum/data/dataset/document) in its state directly after the action in question."
     },
 	{
-      "@id": "data:instrument",
+      "@id": "data:isPerformedWith",
       "@type": "rdf:Property",
-      "skos:definition": "The instrument with which a data action is performed.",
-      "rdfs:label": "instrument",
+      "skos:definition": "Identifies the instrument with which a data action is performed.",
+      "rdfs:label": "isPerformedWith",
       "schema:domainIncludes": { 
 		"@id": "data:DataAction" 
 	  },
@@ -133,7 +163,7 @@
 	  "skos:example": [
 		"A sensor that collects data.",
 		"A questionnaire used by a fieldworker.",
-		"An R script that reshapes a dataset."
+		"An R or Python script that reshapes a dataset."
 	  ]
     },
 	{
